@@ -1,0 +1,41 @@
+# AI开发相关配置目录
+.promptx/
+.claude/
+
+# Python相关 - 仅忽略编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE相关
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.temp
+
+# 运行时与构建产物
+dist/
+log/
+*.build/
+*.dist/
+
+# 本地测试输出
+.coverage
+.pytest_cache/
+
+# 本地 PostgreSQL 数据目录
+deploy/postgres/data/

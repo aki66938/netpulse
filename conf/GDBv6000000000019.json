@@ -1,0 +1,9 @@
+{
+  "device_name": "home-router",
+  "target_ip": "192.0.2.1",
+  "target_port": 161,
+  "community": "public",
+  "type": "EDGE-C",
+  "ifindex": 19,
+  "mode": "switch"
+}

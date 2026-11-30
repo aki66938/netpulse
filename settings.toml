@@ -1,0 +1,91 @@
+# NetPulse 环境配置文件
+# 格式: TOML (Tom's Obvious, Minimal Language)
+
+[paths]
+# 配置文件路径设置
+config_file = "config.json"                    # 单文件模式配置路径（备用）
+device_config_dir = "./conf"                   # 多设备配置目录（主要模式）
+
+[monitoring]
+# 配置监控设置
+check_interval = 5                             # 配置文件检查间隔（秒）
+enable_hot_reload = true                       # 是否启用热更新
+
+[logging]
+# 日志配置
+log_dir = "./log"                              # 日志目录
+stat_log_file = "netpulse_stat.log"           # 统计日志文件名
+cloud_5m_dir = "cloud_5m"                     # 5分钟聚合日志目录
+
+[snmp]
+# SNMP采集默认配置（可被具体配置文件覆盖）
+default_timeout = 2                            # 默认超时时间（秒）
+default_retries = 1                            # 默认重试次数
+max_workers = 10                               # 最大并发线程数
+collect_timeout = 45                           # 单次采集总超时时间（秒）
+
+[application]
+# 应用程序配置
+# version = "auto"                             # 应用版本号（自动从VERSION文件读取）
+collect_interval = 60                          # 采集周期（秒）
+five_min_window = 5                            # 聚合窗口（分钟）
+
+[sn]
+# 设备序列号自动生成配置
+# 格式: {地区代码}{类型}{IP去点}
+# 占位示例: TJM0000000001（真实 SN 由设备 IP 计算，不会出现在仓库里）
+
+# 地区码映射表 (key = 地区码, value = 匹配关键词列表)
+[sn.region_mapping]
+TJ = ["天津", "Tianjin", "TJ"]
+FJ = ["福建", "Fujian", "FJ"] 
+SD = ["山东", "Shandong", "SD"]
+HN = ["湖南", "Hunan", "HN"]
+HB = ["湖北", "Hubei", "HB"]
+BJ = ["北京", "Beijing", "BJ"]
+SH = ["上海", "Shanghai", "SH"]
+GZ = ["广州", "Guangzhou", "GZ"]
+GD = ["广东", "Guangdong", "GD"]
+
+# 设备类型映射表 (配置文件type字段 -> SN类型码)
+[sn.type_mapping]
+main = "M"      # 主节点 (main)
+EDGE-C = "B"     # 备节点 (Backup)
+other = "O"     # 其他用途
+
+# 默认地区码（当无法从name自动识别时使用）
+default_region = "UN"  # UN = Unknown
+
+
+[debug]
+# 调试配置
+enable_debug = false                           # 是否启用调试模式
+verbose_logging = false                        # 是否启用详细日志
+
+[postgres]
+# PostgreSQL 5分钟聚合双写配置
+enabled = true
+host = "127.0.0.1"
+port = 5432
+database = "netpulse"
+schema = "netpulse"
+user = "netpulse_rw"
+password = "change_me"
+connect_timeout = 5
+statement_timeout = 10
+application_name = "netpulse"
+
+[data_repair]
+# 数据修复配置
+enable_repair = true                           # 是否启用数据修复功能
+min_points_for_repair = 2                      # 至少需要多少个点才能修复
+max_missing_points = 3                         # 最多允许丢失多少个点时修复
+repair_method = "average_x5"                   # 修复方法: average_x5（平均数×5）
+skip_device_fault_repair = true               # 是否跳过设备故障时的修复（安全模式）
+
+[recovery]
+# 故障恢复配置
+max_normal_interval = 180                      # 正常时间间隔上限（秒）
+max_recovery_interval = 300                    # 跨窗口恢复上限（秒，5分钟内的网络波动可恢复）
+max_reset_interval = 600                      # 长期故障重置阈值（秒，10分钟确认设备故障）
+enable_last_info_reset = true                 # 是否启用last_info重置功能

@@ -1,0 +1,31 @@
+[Unit]
+Description=NetPulse SSH Tunnel for Cloud Database (192.0.2.20)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/netpulse
+ExecStart=/opt/netpulse/ssh-tunnel.sh monitor
+ExecStop=/opt/netpulse/ssh-tunnel.sh stop
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# 环境变量
+Environment=HOME=/root
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# 安全设置
+NoNewPrivileges=false
+PrivateTmp=false
+
+# 重启策略
+KillMode=mixed
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

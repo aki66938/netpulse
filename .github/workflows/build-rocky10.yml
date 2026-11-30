@@ -1,0 +1,49 @@
+name: Build Rocky 10 Binary
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "src/**"
+      - "conf/**"
+      - "settings.toml"
+      - "VERSION"
+      - "build.sh"
+      - "requirements.txt"
+      - ".github/workflows/build-rocky10.yml"
+
+jobs:
+  build-rocky10-x64:
+    runs-on: ubuntu-latest
+    container:
+      image: quay.io/rockylinux/rockylinux:10
+
+    steps:
+      - name: Install build dependencies
+        run: |
+          dnf install -y git python3 python3-pip python3-devel gcc
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pyinstaller
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build NetPulse binary
+        run: |
+          chmod +x build.sh
+          ./build.sh --skip-test
+
+      - name: Verify artifact exists
+        run: |
+          test -f dist/netpulse-rocky10-x64
+          ls -lah dist/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: netpulse-rocky10-x64
+          path: dist/netpulse-rocky10-x64
+          if-no-files-found: error
